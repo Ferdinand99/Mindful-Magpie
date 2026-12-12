@@ -1,22 +1,7 @@
 /* Mindful Magpie's pages in the layout of the Hedgerow web vault (the kit's
    style.css and shell.css are the base; the brand colour is in
-   magpie-brand.css). A title with the picture of its side-menu entry, and the
-   consent page of the browser extension as one card under it. */
-
-/* The title with its picture. */
-.mm-title {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  font-size: 1.625rem;
-  letter-spacing: -0.02em;
-}
-.mm-title .icon {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  color: var(--brand);
-}
+   magpie-brand.css). The consent page of the browser
+   extension as one card under the kit's page title. */
 
 /* The consent page (/connect/extension): a title and one card, in the
    reading width. The base rules are in magpie.css. */

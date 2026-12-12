@@ -119,7 +119,7 @@ async fn the_consent_pages_are_in_the_frame_with_a_titled_card() {
     assert_eq!(page.status, StatusCode::BAD_REQUEST, "{}", page.body);
     for needle in [
         r#"<body class="has-side">"#,
-        r#"<h1 class="page-title mm-title" id="connect-title">"#,
+        r#"<h1 class="page-title page-title-icon">"#,
         r#"<div class="card connect-card">"#,
         r#"href="/static/magpie-ui.css""#,
     ] {

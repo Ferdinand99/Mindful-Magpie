@@ -23,7 +23,7 @@ src/
   shell.rs            # the side menu's brand colour: the kit's style.css and shell.css followed by static/magpie-brand.css
   db.rs               # Magpie's migration set (after the kit's core set)
   layout/             # the start page layout: model and validation, per-user versioned storage
-templates/            # Magpie's pages (extend kit/layout.html); partials/mm.html has the page title with its picture
+templates/            # Magpie's pages (extend kit/layout.html)
 static/               # favicon, icons, web manifest, magpie.css, magpie-ui.css, magpie-brand.css, clock.js
 static/magpie/        # the start page scripts (ES modules: render.js is the shared renderer) and render.css
 web/                  # JavaScript tests (node --test, linkedom), build-extension.mjs and kit-tokens.css; dev-only
