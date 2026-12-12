@@ -86,7 +86,7 @@ fn labels() -> BTreeMap<&'static str, &'static str> {
 /// time zone (UTC when the setting is missing or no longer valid).
 fn clock_in(timezone: &str) -> (String, String) {
     let zone = jiff::tz::TimeZone::get(timezone).unwrap_or(jiff::tz::TimeZone::UTC);
-    let now = jiff::Timestamp::now().to_zoned(zone);
+    let now = jiff::Timestamp::now().to_zoned_datetime(zone);
     let date = now.date();
     let weekday = i18n::weekday_name(now.weekday().to_monday_one_offset(), true);
     let date = i18n::tf(
