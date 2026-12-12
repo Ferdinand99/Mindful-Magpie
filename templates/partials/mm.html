@@ -1,0 +1,12 @@
+{#-
+  Magpie's page parts in the layout of the Hedgerow web vault (static/magpie-ui.css):
+      {% import "partials/mm.html" as mm %}
+  A title with the picture of its side-menu entry.
+-#}
+
+{#- The page's title with its picture. -#}
+{% macro head(icon_name, title_id, title) -%}
+<header class="page-head mm-head">
+  <h1 class="page-title mm-title" id="{{ title_id }}"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#{{ icon_name }}"></use></svg><span>{{ title }}</span></h1>
+</header>
+{%- endmacro %}

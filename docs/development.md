@@ -20,16 +20,17 @@ src/
   connect.rs          # the extension's consent page (GET/POST /connect/extension) and its one-time codes
   config.rs           # flags and MM_* environment variables
   server.rs           # listener, graceful shutdown
+  shell.rs            # the side menu's brand colour: the kit's style.css and shell.css followed by static/magpie-brand.css
   db.rs               # Magpie's migration set (after the kit's core set)
   layout/             # the start page layout: model and validation, per-user versioned storage
-templates/            # Magpie's pages (extend kit/layout.html)
-static/               # favicon, icons, web manifest, magpie.css, clock.js
+templates/            # Magpie's pages (extend kit/layout.html); partials/mm.html has the page title with its picture
+static/               # favicon, icons, web manifest, magpie.css, magpie-ui.css, magpie-brand.css, clock.js
 static/magpie/        # the start page scripts (ES modules: render.js is the shared renderer) and render.css
 web/                  # JavaScript tests (node --test, linkedom), build-extension.mjs and kit-tokens.css; dev-only
 extension/            # the Firefox extension; extension/vendor/ is generated from static/magpie/ and web/kit-tokens.css
 migrations/           # Magpie's migrations
 locales/              # Magpie's strings (en, nb)
-tests/                # boot.rs, auth.rs, start.rs, layout.rs, layout_http.rs, api_start.rs, connect.rs; common/ builds an in-process app on a temporary data directory
+tests/                # boot.rs, auth.rs, start.rs, layout.rs, layout_http.rs, api_start.rs, connect.rs, shell.rs; common/ builds an in-process app on a temporary data directory
 Dockerfile            # static musl binary on Alpine
 docker/               # the entrypoint (PUID/PGID)
 about.toml, about.hbs # cargo-about: licence allowlist and template for THIRD-PARTY-NOTICES
@@ -46,7 +47,7 @@ Builds and tests run in Docker on a build host (a shared Docker daemon), not on 
 cargo commands that run inside a Rust 1.99 container with clippy and rustfmt installed.
 
 ```bash
-cargo test --locked                                  # 105 tests: boot, auth and users, start page, layout, extension API and connect flow
+cargo test --locked                                  # boot, auth and users, start page, side menu, layout, extension API and connect flow
 cargo clippy --locked --all-targets -- -D warnings
 cargo fmt --all --check
 cd web && npm ci && node --test                     # the renderer's tests (node:22 container; linkedom stands in for the DOM)

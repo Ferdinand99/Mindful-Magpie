@@ -1,7 +1,7 @@
 /* Mindful Magpie's own touches on the family design system (style.css is the
    kit's). Only Magpie-specific rules belong here; the brand colour is mint
-   (#63e6e2, assets/brand), used where the brand mark appears. The kit's
-   purple stays the colour of links and focus. */
+   (#63e6e2, assets/brand), which is also the brand colour of the kit's pages
+   (magpie-brand.css, added to the kit's sheets by src/shell.rs). */
 
 /* The start page ------------------------------------------------------------
    The background (colour fields, a preset or the user's image) and the glass

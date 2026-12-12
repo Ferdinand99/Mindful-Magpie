@@ -56,3 +56,6 @@ back = "Tilbake til startsiden"
 [general]
 sub = "Hva instansen heter, hvor den nås, og hvilken tidssone den viser tider i."
 base_url_help = "Adressen folk når instansen på: brukes i lenker. Er MM_PUBLIC_URL satt på serveren, erstatter den verdien ved hver oppstart."
+
+[shell]
+manage = "Administrer"
