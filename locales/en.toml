@@ -56,3 +56,6 @@ back = "Back to the start page"
 [general]
 sub = "How this instance names itself, where it is reached and how it tells time."
 base_url_help = "Where people reach this instance: used in links. If MM_PUBLIC_URL is set on the server, it replaces this at every start."
+
+[shell]
+manage = "Manage"

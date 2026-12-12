@@ -4,11 +4,11 @@
 //! the kit requires; Magpie sends no webhooks.)
 
 use rust_embed::Embed;
-use vole_kit::config::KitConfig;
+use vole_kit::config::{KitConfig, KitFeatures};
 use vole_kit::docs::{DocsSpec, RouteDoc};
 use vole_kit::http::assets::StaticFile;
 use vole_kit::notify::webhook::Wording;
-use vole_kit::page::{NavItem, SettingsTab, Ui};
+use vole_kit::page::{NavItem, SettingsTab, Shell, Sidebar, SidebarItem, SidebarSection, Ui};
 use vole_kit::settings::GeneralSettings;
 
 /// The product's version (`CARGO_PKG_VERSION`), reported by the OpenAPI
@@ -111,22 +111,9 @@ pub static KIT: KitConfig = KitConfig {
         favicon: "/static/favicon.svg",
         apple_touch_icon: "/static/apple-touch-icon.png",
         manifest: "/static/site.webmanifest",
-        nav: &[
-            NavItem {
-                id: "start",
-                href: "/",
-                label: "start.title",
-                short_label: "start.title",
-                icon: "dashboard",
-            },
-            NavItem {
-                id: "settings",
-                href: "/settings",
-                label: "nav.settings",
-                short_label: "nav.settings",
-                icon: "gear",
-            },
-        ],
+        // The top bar's list (the kit's default frame); Magpie uses the side
+        // menu ([`SIDEBAR`]), which lists the same pages in sections.
+        nav: &[START, SETTINGS],
         settings_tabs: &[
             SettingsTab::GENERAL,
             SettingsTab::USERS,
@@ -147,7 +134,60 @@ pub static KIT: KitConfig = KitConfig {
     general: Some(&GeneralSettings::CORE_ONLY),
     // The signed-in footer links the running version to its release notes.
     releases_url: Some("https://github.com/Ferdinand99/Mindful-Magpie/releases/tag/v{version}"),
-    features: &vole_kit::config::KitFeatures::DEFAULT,
+    features: &KitFeatures {
+        shell: Shell::Sidebar(&SIDEBAR),
+        ..KitFeatures::DEFAULT
+    },
+};
+
+/// The start page (`/`).
+pub const START: NavItem = NavItem {
+    id: "start",
+    href: "/",
+    label: "start.title",
+    short_label: "start.title",
+    icon: "dashboard",
+};
+/// The settings (`/settings`), in the top bar only: the side menu lists the
+/// settings pages themselves.
+pub const SETTINGS: NavItem = NavItem {
+    id: "settings",
+    href: "/settings",
+    label: "nav.settings",
+    short_label: "nav.settings",
+    icon: "gear",
+};
+
+/// The side menu, in the layout of the Hedgerow web vault: the start page,
+/// the person's own settings, and for administrators the instance's.
+///
+/// An entry for administrators must be a settings tab with
+/// [`TabAccess::Admins`](vole_kit::page::TabAccess::Admins): the kit shows a
+/// plain navigation entry to everybody and hides a tab from a user who may not
+/// see it. The menu hides; each page still checks the role itself.
+pub static SIDEBAR: Sidebar = Sidebar {
+    switcher: None,
+    sections: &[
+        SidebarSection {
+            heading: None,
+            items: &[SidebarItem::Nav(&START)],
+        },
+        SidebarSection {
+            heading: Some("nav.settings"),
+            items: &[
+                SidebarItem::Tab(&SettingsTab::SECURITY),
+                SidebarItem::Tab(&SettingsTab::TOKENS),
+            ],
+        },
+        SidebarSection {
+            heading: Some("shell.manage"),
+            items: &[
+                SidebarItem::Tab(&SettingsTab::USERS),
+                SidebarItem::Tab(&SettingsTab::GENERAL),
+            ],
+        },
+    ],
+    home: "/",
 };
 
 /// Every exempt path is a prefix above.

@@ -15,6 +15,7 @@ pub mod layout;
 pub mod pages;
 pub mod product;
 pub mod server;
+pub mod shell;
 
 use std::net::IpAddr;
 use std::path::Path;
@@ -110,6 +111,7 @@ pub fn router(magpie: Magpie) -> Router {
     let public = Router::new()
         .route("/healthz", get(vole_kit::http::healthz))
         .route("/static/{*path}", get(vole_kit::http::assets::static_asset))
+        .merge(shell::routes())
         .merge(api::public_router())
         .merge(kit_pages::public_router());
     protected
