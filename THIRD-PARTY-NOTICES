@@ -2244,7 +2244,7 @@ SOFTWARE.
 --- MIT License (MIT) ---
 
 Used by:
-  form_urlencoded 1.2.2 (https://github.com/servo/rust-url)
+  form_urlencoded 1.2.3 (https://github.com/servo/rust-url)
 
 Copyright (c) 2013-2016 The rust-url developers
 
@@ -2279,7 +2279,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
   idna 1.1.0 (https://github.com/servo/rust-url/)
   percent-encoding 2.3.2 (https://github.com/servo/rust-url/)
-  url 2.5.8 (https://github.com/servo/rust-url)
+  url 2.5.9 (https://github.com/servo/rust-url)
 
 Copyright (c) 2013-2025 The rust-url developers
 
@@ -2507,8 +2507,8 @@ DEALINGS IN THE SOFTWARE.
 --- MIT License (MIT) ---
 
 Used by:
-  libsqlite3-sys 0.38.2 (https://github.com/rusqlite/rusqlite)
-  rusqlite 0.40.2 (https://github.com/rusqlite/rusqlite)
+  libsqlite3-sys 0.39.1 (https://github.com/rusqlite/rusqlite)
+  rusqlite 0.41.1 (https://github.com/rusqlite/rusqlite)
 
 Copyright (c) 2014 The rusqlite developers
 
@@ -2563,7 +2563,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 --- MIT License (MIT) ---
 
 Used by:
-  lettre 0.11.23 (https://github.com/lettre/lettre)
+  lettre 0.11.26 (https://github.com/lettre/lettre)
 
 Copyright (c) 2014-2024 Alexis Mousset <contact@amousset.me>
 Copyright (c) 2019-2025 Paolo Barbolini <paolo@paolo565.org>
@@ -3357,7 +3357,7 @@ DEALINGS IN THE SOFTWARE.
 --- MIT License (MIT) ---
 
 Used by:
-  cookie 0.18.2 (https://github.com/SergioBenitez/cookie-rs)
+  cookie 0.18.4 (https://github.com/SergioBenitez/cookie-rs)
 
 Copyright (c) 2017 Sergio Benitez
 Copyright (c) 2014 Alex Crichton
@@ -5211,11 +5211,11 @@ SOFTWARE.
 --- MIT License (MIT) ---
 
 Used by:
-  email-encoding 0.4.2 (https://github.com/lettre/email-encoding)
+  email-encoding 0.4.4 (https://github.com/lettre/email-encoding)
 
 MIT License
 
-Copyright (c) 2021-2024 Paolo Barbolini <paolo@paolo565.org>
+Copyright (c) 2021-2026 Paolo Barbolini <paolo@paolobarbolini.it>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -5521,7 +5521,7 @@ Used by:
   serde_core 1.0.229 (https://github.com/serde-rs/serde)
   serde_derive 1.0.229 (https://github.com/serde-rs/serde)
   serde_html_form 0.2.8 (https://github.com/jplatte/serde_html_form)
-  serde_json 1.0.154 (https://github.com/serde-rs/json)
+  serde_json 1.0.157 (https://github.com/serde-rs/json)
   serde_path_to_error 0.1.20 (https://github.com/dtolnay/path-to-error)
   syn 2.0.119 (https://github.com/dtolnay/syn)
   syn 3.0.9 (https://github.com/dtolnay/syn)
@@ -5886,10 +5886,10 @@ THE SOFTWARE.
 --- MIT License (MIT) ---
 
 Used by:
+  deadpool 0.13.1 (https://github.com/deadpool-rs/deadpool)
   deadpool-runtime 0.3.1 (https://github.com/deadpool-rs/deadpool)
   deadpool-sqlite 0.14.0 (https://github.com/deadpool-rs/deadpool)
   deadpool-sync 0.2.0 (https://github.com/deadpool-rs/deadpool)
-  deadpool 0.13.1 (https://github.com/deadpool-rs/deadpool)
 
 The MIT License (MIT)
 
