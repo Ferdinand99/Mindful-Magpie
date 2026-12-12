@@ -12,7 +12,7 @@ import { labels as shipped, pickLabels } from "../extension/labels.js";
 
 const repo = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const TOKEN = "mm_SECRET_IMAGE_TOKEN";
-const SERVER = "http://10.0.3.152:8099";
+const SERVER = "http://192.168.1.30:8099";
 
 const card = (id, title, url = "https://x.example/") => ({
   id,
@@ -31,7 +31,7 @@ const layout = (parts = {}) => ({
 const FULL = layout({
   groups: [
     { id: "g1", title: "Work", cards: [card("a", "Wiki"), card("b", "Bad", "javascript:alert(1)")] },
-    { id: "g2", title: "Home", cards: [card("c", "Router", "http://10.0.0.1/")] },
+    { id: "g2", title: "Home", cards: [card("c", "Router", "http://10.1.2.1/")] },
   ],
   bookmarks: [{ id: "k", title: "News", url: "https://news.example/" }],
 });

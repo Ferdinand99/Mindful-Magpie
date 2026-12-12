@@ -51,10 +51,10 @@ function makeEnv({ granted = true, fetchImpl, stored = {} } = {}) {
 }
 
 test("parseServerUrl accepts http and https and builds a port-less host pattern", () => {
-  assert.deepEqual(parseServerUrl("http://10.0.3.152:8099/"), {
+  assert.deepEqual(parseServerUrl("http://192.168.1.30:8099/"), {
     ok: true,
-    serverUrl: "http://10.0.3.152:8099",
-    pattern: "http://10.0.3.152/*",
+    serverUrl: "http://192.168.1.30:8099",
+    pattern: "http://192.168.1.30/*",
   });
   assert.deepEqual(parseServerUrl("  https://magpie.example.org/sub/  "), {
     ok: true,
@@ -104,16 +104,16 @@ test("checkConnection refuses an empty token", async () => {
 
 test("checkConnection requests host permission synchronously, before any other await", () => {
   const env = makeEnv();
-  const pending = checkConnection(env.deps, { serverUrl: "http://10.0.3.152:8099", token: TOKEN });
+  const pending = checkConnection(env.deps, { serverUrl: "http://192.168.1.30:8099", token: TOKEN });
   // Nothing awaited yet: the request must already have been made, inside the user gesture.
-  assert.deepEqual(env.calls, [["permissions.request", { origins: ["http://10.0.3.152/*"] }]]);
+  assert.deepEqual(env.calls, [["permissions.request", { origins: ["http://192.168.1.30/*"] }]]);
   return pending;
 });
 
 test("saveConnection also requests host permission synchronously", () => {
   const env = makeEnv();
-  const pending = saveConnection(env.deps, { serverUrl: "http://10.0.3.152:8099", token: TOKEN });
-  assert.deepEqual(env.calls, [["permissions.request", { origins: ["http://10.0.3.152/*"] }]]);
+  const pending = saveConnection(env.deps, { serverUrl: "http://192.168.1.30:8099", token: TOKEN });
+  assert.deepEqual(env.calls, [["permissions.request", { origins: ["http://192.168.1.30/*"] }]]);
   return pending;
 });
 

@@ -44,10 +44,10 @@ test("challengeS256 has no padding or non-URL-safe characters", async () => {
 });
 
 test("connectUrl builds the consent url with every value encoded", () => {
-  const url = connectUrl("http://10.0.3.152:8099", REDIRECT, "st&te=1", "ch_-", "Firefox på Windows");
+  const url = connectUrl("http://192.168.1.30:8099", REDIRECT, "st&te=1", "ch_-", "Firefox på Windows");
   assert.equal(
     url,
-    "http://10.0.3.152:8099/connect/extension?redirect_uri=https%3A%2F%2Fabc123.extensions.allizom.org%2F" +
+    "http://192.168.1.30:8099/connect/extension?redirect_uri=https%3A%2F%2Fabc123.extensions.allizom.org%2F" +
       "&state=st%26te%3D1&code_challenge=ch_-&code_challenge_method=S256&device=Firefox%20p%C3%A5%20Windows",
   );
   const parsed = new URL(url);
@@ -267,24 +267,24 @@ function makeEnv({ granted = true, flow, exchange, stored = {}, setFails = false
 
 test("connect: success opens the consent page, exchanges the code, saves and clears the cache", async () => {
   const env = makeEnv({ stored: { serverUrl: "http://old:1", token: "old", last: GOOD } });
-  const result = await connectMagpie(env.deps, { serverUrl: "http://10.0.3.152:8099/" });
+  const result = await connectMagpie(env.deps, { serverUrl: "http://192.168.1.30:8099/" });
   assert.equal(result.ok, true);
   assert.equal(result.message, "Koblet til ✓");
-  assert.equal(env.store.serverUrl, "http://10.0.3.152:8099");
+  assert.equal(env.store.serverUrl, "http://192.168.1.30:8099");
   assert.equal(env.store.token, TOKEN);
   assert.equal("last" in env.store, false);
 
   const flow = env.calls.find((c) => c[0] === "launchWebAuthFlow")[1];
   assert.equal(flow.interactive, true);
   const consent = new URL(flow.url);
-  assert.equal(consent.origin + consent.pathname, "http://10.0.3.152:8099/connect/extension");
+  assert.equal(consent.origin + consent.pathname, "http://192.168.1.30:8099/connect/extension");
   assert.equal(consent.searchParams.get("redirect_uri"), REDIRECT);
   assert.equal(consent.searchParams.get("device"), "Firefox på Windows");
   assert.equal(consent.searchParams.get("code_challenge_method"), "S256");
 
   // The verifier sent to the token endpoint belongs to the challenge on the consent page.
   const exchange = env.calls.find((c) => c[0] === "fetch");
-  assert.equal(exchange[1], "http://10.0.3.152:8099/api/v1/extension/token");
+  assert.equal(exchange[1], "http://192.168.1.30:8099/api/v1/extension/token");
   assert.equal(exchange[2].code, CODE);
   assert.equal(await challengeS256(exchange[2].code_verifier), consent.searchParams.get("code_challenge"));
   assert.equal(JSON.stringify(result).includes(TOKEN), false);
@@ -292,8 +292,8 @@ test("connect: success opens the consent page, exchanges the code, saves and cle
 
 test("connect: asks for the host permission synchronously, before any other await", () => {
   const env = makeEnv();
-  const pending = connectMagpie(env.deps, { serverUrl: "http://10.0.3.152:8099" });
-  assert.deepEqual(env.calls, [["permissions.request", { origins: ["http://10.0.3.152/*"] }]]);
+  const pending = connectMagpie(env.deps, { serverUrl: "http://192.168.1.30:8099" });
+  assert.deepEqual(env.calls, [["permissions.request", { origins: ["http://192.168.1.30/*"] }]]);
   return pending;
 });
 
@@ -441,7 +441,7 @@ test("options page: «Koble til Magpie» is the primary button, above the Avanse
 
 test("options page: clicking «Koble til Magpie» runs the flow, saves and shows «Koblet til ✓»", async () => {
   const doc = parseHTML(read("options.html")).document;
-  const env = makeEnv({ stored: { serverUrl: "http://10.0.3.152:8099", token: "old", last: GOOD } });
+  const env = makeEnv({ stored: { serverUrl: "http://192.168.1.30:8099", token: "old", last: GOOD } });
   const callsAtRequest = [];
   const realRequest = env.deps.permissions.request;
   env.deps.permissions.request = (arg) => {
@@ -465,7 +465,7 @@ test("options page: clicking «Koble til Magpie» runs the flow, saves and shows
   try {
     await import("../extension/options.js?connect-ui");
     await new Promise((r) => setTimeout(r, 0)); // let the address field fill from storage
-    assert.equal(doc.getElementById("serverUrl").value, "http://10.0.3.152:8099");
+    assert.equal(doc.getElementById("serverUrl").value, "http://192.168.1.30:8099");
     const button = doc.getElementById("connect");
     const click = doc.createEvent("Event");
     click.initEvent("click", true, true);
@@ -545,7 +545,7 @@ const settle = (ms = 30) => new Promise((r) => setTimeout(r, ms));
 
 test("options page: Enter in the address field runs «Koble til», not «Lagre»", async () => {
   const env = makeEnv({
-    stored: { serverUrl: "http://10.0.3.152:8099" },
+    stored: { serverUrl: "http://192.168.1.30:8099" },
     exchange: async (url, opts) => {
       env.calls.push(["fetch", url, opts.method ?? "GET"]);
       return response(200, opts.method === "POST" ? { token: TOKEN } : GOOD);
@@ -571,7 +571,7 @@ test("options page: Enter in the address field runs «Koble til», not «Lagre»
 
 test("options page: Enter in the token field saves the token and does not connect", async () => {
   const env = makeEnv({
-    stored: { serverUrl: "http://10.0.3.152:8099" },
+    stored: { serverUrl: "http://192.168.1.30:8099" },
     exchange: async (url, opts) => {
       env.calls.push(["fetch", url, opts.headers?.Authorization]);
       return response(200, GOOD);
@@ -593,7 +593,7 @@ test("options page: Enter in the token field saves the token and does not connec
 
 test("options page: the «Lagre» button saves the pasted token", async () => {
   const env = makeEnv({
-    stored: { serverUrl: "http://10.0.3.152:8099" },
+    stored: { serverUrl: "http://192.168.1.30:8099" },
     exchange: async () => response(200, GOOD),
   });
   await withOptionsPage(env, async (doc) => {
