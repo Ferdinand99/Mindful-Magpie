@@ -1,6 +1,5 @@
 {% extends "kit/layout.html" %}
 {% import "kit/macros.html" as m %}
-{% import "partials/mm.html" as mm %}
 
 {% block head %}
   <link rel="stylesheet" href="/static/magpie.css">
@@ -8,8 +7,8 @@
 {% endblock %}
 
 {% block content %}
-<section class="connect" aria-labelledby="connect-title">
-  {{ mm::head("plug", "connect-title", tr("connect.title")) }}
+<section class="connect" aria-label="{{ tr("connect.title") }}">
+  {% call m::page_header(tr("connect.title"), icon = "plug") %}{% endcall %}
   <div class="card connect-card">
     <p class="connect-prompt">{{ prompt }}</p>
     <p class="connect-help">{{ tr("connect.help") }}</p>
